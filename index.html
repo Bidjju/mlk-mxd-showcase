@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brand Chef Marketing — редизайн сайта · кейс</title>
+<meta name="description" content="Концепт-редизайн одностраничника ресторанного маркетингового агентства: чек-квитанции, меню-книга, отклик вилкой. Живое демо и разбор.">
+<meta property="og:title" content="Brand Chef Marketing — редизайн сайта">
+<meta property="og:description" content="Живое демо и разбор: сайт как ресторанный сервис — чек, меню, подача.">
+<meta property="og:image" content="assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#140D08">
+<link rel="icon" href="site/favicon.svg">
+<link rel="preload" href="site/fonts/unbounded-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(site/fonts/unbounded-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Onest;src:url(site/fonts/onest-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Onest;src:url(site/fonts/onest-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--ink:#140D08;--ink2:#1C130C;--brass:#E6B86A;--paper:#F4E7D4;--mute:#A88E6E;--line:rgba(230,184,106,.28);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{background:var(--ink);color:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.6 Onest,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:400;margin:0;letter-spacing:-.01em}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+.rule{height:7px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* шапка */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);font-size:14px;color:var(--mute)}
+.top b{font:800 15px/1 Montserrat,Onest,sans-serif;letter-spacing:.02em;color:var(--paper)}
+.top a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
+.top a:hover{color:var(--brass);border-color:var(--brass)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:min(92vh,980px);padding:24px var(--pad) 64px;max-width:1440px;margin:0 auto}
+.hero h1{font-size:clamp(40px,6.4vw,104px);line-height:.98}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.12s;color:var(--brass)}
+.hero h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.lede{max-width:520px;color:#D9C7AE;margin:28px 0 36px;font-size:18px;opacity:0;animation:fade .9s .55s forwards}
+@keyframes fade{to{opacity:1}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade .9s .7s forwards}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:500;transition:transform .2s,background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--brass);color:var(--ink)}
+.btn.p:hover{background:var(--paper)}
+.btn.g{border:1px solid var(--line)}
+.btn.g:hover{border-color:var(--brass);color:var(--brass)}
+.meta{display:flex;gap:28px;margin-top:44px;color:var(--mute);font-size:14px;flex-wrap:wrap;opacity:0;animation:fade .9s .85s forwards}
+.meta b{display:block;font:400 22px/1.2 Unbounded,sans-serif;color:var(--paper);margin-bottom:4px}
+
+/* сцена с устройствами */
+.stage{position:relative;height:min(78vh,760px);perspective:1400px}
+.desk,.phone{position:absolute;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.desk{right:-4%;top:6%;width:92%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -30px #000,0 0 0 8px #0E0905;opacity:0;animation:fade 1.2s .3s forwards}
+.desk img{width:100%;height:100%;object-fit:cover;display:block}
+.phone{left:2%;bottom:0;width:min(300px,38%);aspect-ratio:390/844;border-radius:44px;background:#0B0704;padding:10px;box-shadow:0 50px 90px -30px #000,inset 0 0 0 1.5px rgba(230,184,106,.35);opacity:0;animation:rise 1.2s .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotate(-4deg)}to{opacity:1;transform:rotate(-4deg)}}
+.phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:var(--ink)}
+.phone iframe{border:0;width:390px;height:844px;transform-origin:0 0;position:absolute;left:0;top:0}
+.phone .notch{position:absolute;top:18px;left:50%;width:30%;height:22px;margin-left:-15%;background:#0B0704;border-radius:20px;z-index:2}
+.live{position:absolute;left:calc(2% + 6px);bottom:-34px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.live:before{content:'';width:8px;height:8px;border-radius:50%;background:#7BC47F;box-shadow:0 0 0 0 rgba(123,196,127,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(123,196,127,0)}100%{box-shadow:0 0 0 0 rgba(123,196,127,0)}}
+
+/* бегущие обложки */
+.belt{padding:72px 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
+.row{display:flex;gap:16px;width:max-content;animation:run 90s linear infinite}
+.row+.row{margin-top:16px;animation-direction:reverse;animation-duration:110s}
+.row img{width:300px;height:227px;object-fit:cover;border-radius:6px;display:block;transition:transform .3s}
+.row img:hover{transform:scale(1.03)}
+.belt:hover .row{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.belt p{margin:28px var(--pad) 0;color:var(--mute);font-size:14px}
+
+/* разделы */
+section.s{padding:120px 0}
+.s h2{font-size:clamp(30px,4vw,56px);line-height:1.05;max-width:900px}
+.s .sub{color:#D9C7AE;max-width:640px;margin:22px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line)}
+.m{padding:36px 32px 40px 0;border-bottom:1px solid var(--line)}
+.m:not(:nth-child(3n)){border-right:1px solid var(--line)}
+.m:not(:nth-child(3n+1)){padding-left:32px}
+.m h3{font-size:20px;line-height:1.25;margin-bottom:14px;color:var(--brass)}
+.m p{margin:0;color:#D9C7AE;font-size:16px}
+
+.shots{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:64px}
+.shots figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0E0905}
+.shots img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.shots figure:hover img{transform:scale(1.025)}
+.shots .tall{grid-row:span 2}
+.shots .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sw i{display:block;height:140px}
+.sw div{padding:18px 20px;font-size:14px;color:var(--mute)}
+.sw b{display:block;color:var(--paper);font-weight:500;font-size:16px}
+.type{grid-column:span 2;border:1px solid var(--line);border-radius:12px;padding:28px}
+.type .a{font:400 64px/1 Unbounded,sans-serif}
+.type .b{font:400 22px/1.4 Onest,sans-serif;margin-top:18px;color:#D9C7AE}
+
+.end{text-align:center;padding:140px var(--pad)}
+.end h2{font-size:clamp(34px,5vw,72px);margin:0 auto;max-width:980px}
+.end .cta{justify-content:center;margin-top:44px;opacity:1;animation:none}
+footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));color:var(--mute);font-size:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.on{opacity:1;transform:none}
+
+@media (max-width:980px){
+ .hero{grid-template-columns:1fr;min-height:0;padding-top:8px}
+ .stage{height:auto;aspect-ratio:1/1.05;margin-top:24px}
+ .desk{right:0;width:86%}
+ .phone{width:44%}
+ .grid{grid-template-columns:1fr}
+ .m,.m:not(:nth-child(3n+1)){padding:28px 0;border-right:0!important}
+ .shots{grid-template-columns:1fr}
+ .kit{grid-template-columns:1fr 1fr}
+ section.s{padding:84px 0}
+ .row img{width:220px;height:166px}
+}
+@media (max-width:560px){.top span{display:none}.kit{grid-template-columns:1fr 1fr;gap:12px}.sw i{height:84px}.sw div{padding:12px 14px}.type .a{font-size:40px}.type{padding:22px}}
+</style>
+</head>
+<body>
+<header class="top"><b>WEB DESIGN</b><span>Кейс · концепт-редизайн · 2026</span><a href="site/">Открыть демо</a></header>
+
+<main>
+<section class="hero">
+ <div>
+  <h1><span><i>Brand Chef</i></span><span><i>Marketing</i></span><span><i>редизайн</i></span></h1>
+  <p class="lede">Одностраничник для ресторанного маркетингового агентства. Сайт работает как сервис в хорошем ресторане: кейсы приходят чеками, направления листаются как меню, а заявка уходит, если потянуть вилку.</p>
+  <div class="cta"><a class="btn p" href="site/">Открыть живой сайт</a><a class="btn g" href="#inside">Что внутри</a></div>
+  <div class="meta"><div><b>9</b>блоков</div><div><b>53</b>кейса в ленте</div><div><b>0</b>фреймворков</div><div><b>iOS-like</b>свайпы</div></div>
+ </div>
+ <div class="stage" id="stage">
+  <div class="desk" id="desk"><img src="assets/d-hero.webp" alt="Десктопная версия сайта: первый экран" width="1440" height="900"></div>
+  <div class="phone" id="phone"><div class="scr"><i class="notch"></i><iframe id="fr" title="Живая мобильная версия сайта" src="about:blank" data-src="site/" loading="lazy"></iframe></div></div>
+  <span class="live">Живой сайт: листайте внутри телефона</span>
+ </div>
+</section>
+
+<div class="belt" aria-label="Обложки кейсов">
+ <div class="row" id="r1"></div><div class="row" id="r2"></div>
+ <p>53 обложки вымышленных заведений. Иллюстрации, логотипы и названия сгенерированы для демо-версии.</p>
+</div>
+
+<section class="s" id="inside"><div class="wrap">
+ <h2 class="reveal">Хорека-мотивы вместо шаблонных карточек</h2>
+ <p class="sub reveal">Двойные латунные линии, чеки, вилка и нож продолжают друг друга от первого экрана до подвала. Каждый блок решает одну задачу и отвечает на касание как нативное приложение.</p>
+ <div class="grid">
+  <div class="m reveal"><h3>Кейсы — чеки под полкой</h3><p>Лента из 53 обложек: под каждой висит чек с названием заведения. Свайп, перетаскивание мышью, «Всё меню» с поиском по-русски и латиницей.</p></div>
+  <div class="m reveal"><h3>Направления — меню-книга</h3><p>Десять услуг в книге с закладками. Нужные добавляются в заказ, итог собирается в чек и уходит одним сообщением в WhatsApp.</p></div>
+  <div class="m reveal"><h3>Заявка — потяните вилку</h3><p>Форма-бланк с маской телефона. Отправка жестом: вилка едет вправо, бланк отрывается и улетает.</p></div>
+  <div class="m reveal"><h3>Рилсы — витрина контента</h3><p>Вертикальные ролики на прищепках. Играет только тот, что в фокусе, превью подменяет видео до первого кадра.</p></div>
+  <div class="m reveal"><h3>Команда — отклик чеком</h3><p>Вакансии висят чеками над раздачей: тянешь чек вниз, и он становится бланком отклика с уже выбранной ролью.</p></div>
+  <div class="m reveal"><h3>Скорость</h3><p>Чистый HTML, CSS и JS, блоки в shadow DOM. Видео грузятся по мере приближения, анимации на compositor, без рывков на iPhone.</p></div>
+ </div>
+ <div class="shots">
+  <figure class="tall reveal"><img src="assets/d-directions.webp" alt="Меню-книга направлений" loading="lazy" width="1440" height="900"></figure>
+  <div class="two reveal"><figure><img src="assets/m-cases.webp" alt="Кейсы на телефоне" loading="lazy" width="390" height="844"></figure><figure><img src="assets/m-reels.webp" alt="Рилсы на телефоне" loading="lazy" width="390" height="844"></figure></div>
+  <figure class="reveal"><img src="assets/d-reels.webp" alt="Рилсы на десктопе" loading="lazy" width="1440" height="900"></figure>
+ </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+ <h2 class="reveal">Палитра «Обсидиан и латунь»</h2>
+ <p class="sub reveal">Только тёплые тона: тёмный зал, латунь светильников, бумага чека.</p>
+ <div class="kit">
+  <div class="sw reveal"><i style="background:#140D08;box-shadow:inset 0 0 0 1px var(--line)"></i><div><b>Обсидиан</b>#140D08</div></div>
+  <div class="sw reveal"><i style="background:#E6B86A"></i><div><b>Латунь</b>#E6B86A</div></div>
+  <div class="sw reveal"><i style="background:#F4E7D4"></i><div><b>Бумага чека</b>#F4E7D4</div></div>
+  <div class="sw reveal"><i style="background:#7A5230"></i><div><b>Карамель</b>#7A5230</div></div>
+  <div class="type reveal"><div class="a">Unbounded</div><div class="b">Onest — текст, кнопки, чеки. Montserrat 800 — логотип.</div></div>
+  <div class="type reveal"><div class="a" style="color:var(--brass)">Аа 01</div><div class="b">Заголовки 400, сетка с полем 24 px на телефоне, симметричные края.</div></div>
+ </div>
+</div></section>
+
+<section class="end">
+ <h2 class="reveal">Откройте сайт на телефоне — он сделан под палец</h2>
+ <div class="cta"><a class="btn p" href="site/">Открыть живой сайт</a></div>
+</section>
+</main>
+
+<footer><span>Концепт-редизайн для Brand Chef Marketing. Заведения, люди и контакты в демо вымышлены; иллюстрации и ролики сгенерированы ИИ.</span><span>HTML · CSS · JS</span></footer>
+
+<script>
+const S=['talisman','tamada','fromagerie','sulguni','grand-opal','kamen','proscenium','hopfield-premium','liteyka','solara','lotus-hall','lazur','hopfield','alatau-spring','oriel','bamboo','basalt','saffron-road','midnight-revue','colette','mozhzhevelnik','coral-ember','helios','mirra','hinkalium','dorado','elm-avenue','lumen','pagoda-nine','luch','tempo','ivory','ozernyy-park','hickory','tetya-tamara','cork-co','svaneti','neighbours','lisa-i-filin','berkut-pub','nimbus','il-faro','polba','villa-sole','ember','bylina','dorogoy-ya-skoro','vera','ignis','bazilik','jade-room','velvet-note','onegin'];
+const half=Math.ceil(S.length/2);
+const fill=(el,list)=>{const h=list.map(s=>'<img src="site/covers/'+s+'-640.webp" alt="" loading="lazy" width="640" height="484">').join('');el.innerHTML=h+h;};
+fill(document.getElementById('r1'),S.slice(0,half));fill(document.getElementById('r2'),S.slice(half));
+
+// живой телефон: iframe 390×844, масштаб под рамку
+const fr=document.getElementById('fr'),scr=fr.parentElement;
+const fit=()=>{fr.style.transform='scale('+scr.clientWidth/390+')';};
+fit();addEventListener('resize',fit);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fr.src=fr.dataset.src;o.disconnect();}}).observe(fr);
+
+// лёгкий наклон сцены за курсором
+const st=document.getElementById('stage'),ph=document.getElementById('phone'),dk=document.getElementById('desk');
+if(matchMedia('(pointer:fine)').matches){st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dk.style.transform='rotateY('+(x*-6)+'deg) rotateX('+(y*4)+'deg)';ph.style.transform='rotate(-4deg) translate('+(x*-18)+'px,'+(y*-12)+'px)';});st.addEventListener('mouseleave',()=>{dk.style.transform='';ph.style.transform='rotate(-4deg)';});}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
